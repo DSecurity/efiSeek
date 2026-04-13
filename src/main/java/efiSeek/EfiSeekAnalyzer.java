@@ -74,7 +74,7 @@ public class EfiSeekAnalyzer extends AbstractAnalyzer {
 				!program.getLanguage().isBigEndian());
 			int ntHeaderOffset = reader.readInt(0x3C);
 			ntHeader = new NTHeader(reader, ntHeaderOffset,
-							PortableExecutable.SectionLayout.FILE, false, false);
+							PortableExecutable.SectionLayout.FILE, false);
 		} catch (Exception e) {
 			return false;
 		}
@@ -104,6 +104,9 @@ public class EfiSeekAnalyzer extends AbstractAnalyzer {
 			break;
 		case MachineConstants.IMAGE_FILE_MACHINE_I386:
 			this.gdtFileName = "Behemotx32.gdt";
+			break;
+		case MachineConstants.IMAGE_FILE_MACHINE_ARM64:
+			this.gdtFileName = "Behemotx64.gdt";
 			break;
 		default:
 			Msg.error(this, "Unknown arch");

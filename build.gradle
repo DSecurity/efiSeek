@@ -43,11 +43,11 @@ configurations {
 }
 
 dependencies {
-    toCopy 'org.json:json:20200518'      
-    implementation configurations.toCopy    
+    implementation 'org.json:json:20200518'      
 }
 
 task copyToLib(type: Copy) {
+    dependsOn(':compileJava')
     from configurations.toCopy 
     into 'lib'
 }
