@@ -33,23 +33,3 @@ else {
 //----------------------END "DO NOT MODIFY" SECTION-------------------------------
 
 apply plugin: 'base'
-
-repositories {
-    mavenCentral()
-}
-
-configurations {
-    toCopy
-}
-
-dependencies {
-    toCopy 'org.json:json:20200518'      
-    implementation configurations.toCopy    
-}
-
-task copyToLib(type: Copy) {
-    from configurations.toCopy 
-    into 'lib'
-}
-
-processResources.dependsOn copyToLib
